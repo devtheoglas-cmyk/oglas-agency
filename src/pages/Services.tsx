@@ -102,7 +102,8 @@ function serviceFaqs(service: Service): Faq[] {
 function ServicePage({ service }: { service: Service }) {
   const works = service.work.map(findWork).filter((work): work is Work => Boolean(work));
   const applications = Array.from(new Map(service.reel.map((image) => [image.project, image])).values());
-  const approach = service.description[1] ?? service.description[0];
+  const approach = service.approachDescription ?? service.description[1] ?? service.description[0];
+  const needParagraphs = service.needDescription ? [service.needDescription] : service.description.slice(1);
   const reasons = [
     { title: "Service expertise", text: approach },
     { title: "Clear delivery", text: processIntro },
@@ -119,9 +120,9 @@ function ServicePage({ service }: { service: Service }) {
                 className="svc-title font-display text-[clamp(2.75rem,14vw,7.5rem)] leading-[0.84] font-extrabold tracking-[-0.04em] uppercase"
                 id="service-title"
               >
-                {service.title}
+                {service.heroTitle ?? service.title}
               </h1>
-              <p className="mt-8 max-w-[700px] font-body text-[clamp(1.1rem,1.45vw,1.45rem)] leading-[1.65] text-white/70">{service.description[0]}</p>
+              <p className="mt-8 max-w-[700px] font-body text-[clamp(1.1rem,1.45vw,1.45rem)] leading-[1.65] text-white/70">{service.heroDescription ?? service.description[0]}</p>
               <Link className="group mt-9 inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 font-body text-sm font-semibold uppercase text-black transition-colors hover:bg-lime" to="/contacts">
                 Discuss your project
                 <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -145,11 +146,11 @@ function ServicePage({ service }: { service: Service }) {
         </div>
       </section>
 
-      <Section id="understanding-title" intro={service.description[0]} title="Understanding the service">
+      <Section id="understanding-title" intro={service.understandingDescription ?? service.description[0]} title="Understanding the service">
         <div className="mt-14 grid border-t border-black/15 pt-10 lg:mt-20 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24 lg:pt-14">
           <p className="font-body text-sm font-semibold uppercase text-black/50">Why businesses need it</p>
           <div className="max-w-[760px] space-y-6 font-body text-[clamp(1.05rem,1.35vw,1.3rem)] leading-[1.7] text-black/70">
-            {service.description.slice(1).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {needParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
         </div>
       </Section>
@@ -165,7 +166,7 @@ function ServicePage({ service }: { service: Service }) {
         </ul>
       </Section>
 
-      <Section dark id="capabilities-title" intro="The service is organised into specific capabilities and practical deliverables." title="Our services & capabilities">
+      <Section dark id="capabilities-title" intro={service.capabilitiesIntro ?? "The service is organised into specific capabilities and practical deliverables."} title="Our services & capabilities">
         <div className="mt-14 grid gap-16 lg:mt-20 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20">
           <ul className="border-t border-white/15">
             {service.capabilities.map((capability) => (
@@ -250,7 +251,7 @@ function ServicePage({ service }: { service: Service }) {
         <Link className="mt-12 inline-block font-body text-sm font-semibold uppercase underline underline-offset-4" to="/works">View all works</Link>
       </Section>
 
-      <Section dark id="why-oglas-title" intro={`Oglas combines ${service.title.toLowerCase()} expertise with a clear review and delivery process.`} title="Why choose Oglas Global?">
+      <Section dark id="why-oglas-title" intro={service.whyIntro ?? `Oglas combines ${service.title.toLowerCase()} expertise with a clear review and delivery process.`} title="Why choose Oglas Global?">
         <div className="mt-14 grid border-t border-white/15 md:grid-cols-3 lg:mt-20">
           {reasons.map((reason) => (
             <article className="border-b border-white/15 py-8 md:border-b-0 md:border-l md:px-8 md:first:border-l-0 md:first:pl-0" key={reason.title}>

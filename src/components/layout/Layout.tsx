@@ -26,7 +26,7 @@ const TITLES: Readonly<Record<string, string>> = {
 
 const DESCRIPTIONS: Readonly<Record<string, string>> = {
   "/":
-    "Oglas Global is a branding agency in Dubai offering brand strategy, visual identity, digital marketing, web design and development.",
+    "Oglas Global is a branding agency in Dubai offering brand strategy, visual identity, web design, digital marketing, UX/UI design and web development.",
   "/about":
     "Learn about Oglas Global, a Dubai-based branding agency, our story, services, process, selected work, clients, leadership and creative team.",
   "/works":
@@ -54,14 +54,14 @@ const DESCRIPTIONS: Readonly<Record<string, string>> = {
 function titleForPath(pathname: string): string {
   const serviceId = pathname.match(/^\/services\/([^/]+)$/)?.[1];
   const service = services.find((item) => item.id === serviceId);
-  if (service) return `${service.title} Services in Dubai | Oglas Global`;
+  if (service) return service.seoTitle ?? `${service.title} Services in Dubai | Oglas Global`;
   return TITLES[pathname] ?? "Page not found — The Oglas Agency";
 }
 
 function descriptionForPath(pathname: string): string | undefined {
   const serviceId = pathname.match(/^\/services\/([^/]+)$/)?.[1];
   const service = services.find((item) => item.id === serviceId);
-  return service?.description[0] ?? DESCRIPTIONS[pathname];
+  return service?.metaDescription ?? service?.description[0] ?? DESCRIPTIONS[pathname];
 }
 
 export function Layout() {

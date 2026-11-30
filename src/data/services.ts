@@ -20,6 +20,15 @@ export interface ReelImage {
 export interface Service {
   id: string;
   title: string;
+  heroTitle?: string;
+  heroDescription?: string;
+  understandingDescription?: string;
+  needDescription?: string;
+  capabilitiesIntro?: string;
+  approachDescription?: string;
+  whyIntro?: string;
+  seoTitle?: string;
+  metaDescription?: string;
   /** Short name for compact navigation (the chapter dock). */
   short: string;
   /** Three headline capabilities shown in the opening index. */
@@ -47,6 +56,18 @@ export const services: Service[] = [
   {
     id: "brand-design",
     title: "Brand Design",
+    heroTitle: "Brand design agency in Dubai",
+    heroDescription:
+      "As a brand design agency in Dubai, we create distinctive brand identities through strategic branding, thoughtful design and creative direction. From understanding your business positioning and audience to developing logos, visual identities and brand guidelines, we build consistent brand systems that communicate what your business stands for.",
+    understandingDescription:
+      "As a brand identity design agency in Dubai, we translate your business positioning and audience needs into a consistent visual system, including logos, visual identities and brand guidelines that communicate what your business stands for.",
+    capabilitiesIntro:
+      "Our branding services in Dubai cover specific capabilities and practical deliverables, including brand strategy, logo design, visual identity and brand guidelines.",
+    approachDescription:
+      "As a brand strategy agency in Dubai, we consider how your brand identity appears across digital platforms, print, packaging and physical spaces, helping your brand maintain a recognizable presence as your business grows.",
+    seoTitle: "Brand Design Agency in Dubai | Oglas Global",
+    metaDescription:
+      "Oglas Global is a brand design agency in Dubai offering brand strategy, logo design, visual identity and brand guidelines to build distinctive brands.",
     short: "Brand",
     highlights: ["Strategy & positioning", "Logo & identity", "Brand guidelines"],
     description: [
@@ -59,7 +80,7 @@ export const services: Service[] = [
         detail: "Research into your business, audience and competitors to establish a clear brand position.",
       },
       { label: "Brand voice & messaging", detail: "Developing your brand's tone of voice, key messages and taglines." },
-      { label: "Logo & wordmark", detail: "Creating primary logos, alternate versions, icons and favicons." },
+      { label: "Logo & wordmark", detail: "Creating custom logo designs, alternate versions, icons and favicons." },
       {
         label: "Visual identity system",
         detail: "Developing color palettes, typography, graphic elements, icons and photography direction.",
@@ -109,6 +130,22 @@ export const services: Service[] = [
   {
     id: "web-design",
     title: "Web Design",
+    heroTitle: "Web design company in Dubai",
+    heroDescription:
+      "As a website design company in Dubai, we create responsive, user-friendly websites that communicate your brand and guide visitors towards meaningful actions. From website structure and wireframes to visual design and interactive prototypes, we plan each page around what your audience needs to do next.",
+    understandingDescription:
+      "Our web design approach brings website structure, wireframes, visual design and interactive prototypes together, with each page planned around what your audience needs to do next.",
+    needDescription:
+      "Our responsive web design services in Dubai consider usability across desktop, tablet and mobile. We also create clickable prototypes so you can review important pages and user journeys before development begins.",
+    capabilitiesIntro:
+      "Our website design services in Dubai are organised into specific capabilities and practical deliverables.",
+    approachDescription:
+      "From sitemap and wireframes to responsive layouts and clickable prototypes, our approach helps visitors navigate each page and review key user journeys before development begins.",
+    whyIntro:
+      "As a web design agency in Dubai, Oglas combines web design expertise with a clear review and delivery process.",
+    seoTitle: "Web Design Company in Dubai | Oglas Global",
+    metaDescription:
+      "Oglas Global is a web design company in Dubai creating responsive, user-friendly websites with clear structure, engaging visuals and interactive prototypes.",
     short: "Web",
     highlights: ["Sitemap & wireframes", "Responsive design", "Clickable prototypes"],
     description: [
@@ -123,7 +160,7 @@ export const services: Service[] = [
       { label: "Design System", detail: "Establishing reusable components and styles to maintain consistency across pages." },
       { label: "Interactive Prototypes", detail: "Building clickable website previews to review important interactions and user journeys." },
       { label: "Landing Pages", detail: "Designing focused pages for marketing campaigns, product launches and events." },
-      { label: "E-commerce Design", detail: "Planning product listings, product pages, shopping carts and checkout experiences." },
+      { label: "E-commerce Design", detail: "Planning e-commerce website design in Dubai, including product listings, product pages, shopping carts and checkout experiences." },
     ],
     steps: [
       { title: "Brief & Sitemap", detail: "Gathering business goals, audience information and content requirements." },

@@ -735,7 +735,7 @@ function BuildBoldly() {
         >
           <p className="max-w-[240px] font-body text-lg font-medium">Built for better solutions.</p>
           <p className="max-w-[620px] font-body text-white/70">
-            Partner with Oglas Global, a Dubai-based branding and creative agency, to build distinctive brand identities,
+            Partner with Oglas Global, a branding and creative agency in Dubai, to build distinctive brand identities,
             meaningful digital experiences and marketing strategies that move your business forward.
           </p>
           <Link

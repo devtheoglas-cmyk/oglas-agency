@@ -1,7 +1,7 @@
 import type { Testimonial } from "../components/ui/Carousel";
 
 export const heroManifesto =
-  "WE ARE A DUBAI-BASED BRANDING AGENCY. WE BUILD DISTINCTIVE BRANDS THROUGH STRATEGY, DESIGN AND DIGITAL EXPERIENCES.";
+  "WE ARE A BRANDING AGENCY IN DUBAI. WE BUILD DISTINCTIVE BRANDS THROUGH STRATEGY, DESIGN AND DIGITAL EXPERIENCES.";
 
 // Mosaic of work shots for the hero collage grid.
 export const heroCollage: string[] = [
@@ -32,7 +32,7 @@ export interface ServiceEntry {
 }
 
 export const whatWeDoIntro =
-  "Oglas Global is a Dubai-based branding company helping businesses build distinctive brands and meaningful digital experiences. From brand strategy and visual identity to web design, digital marketing, UX/UI design and web development, we bring creativity and strategic thinking together to help businesses connect with their audiences and grow.";
+  "Oglas Global is a branding company in Dubai helping businesses build distinctive brands and meaningful digital experiences. From brand strategy and visual identity to web design, digital marketing, UX/UI design and web development, we bring creativity and strategic thinking together to help businesses connect with their audiences and grow.";
 
 export const whatWeDoItems: ServiceEntry[] = [
   {
