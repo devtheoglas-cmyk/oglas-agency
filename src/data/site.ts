@@ -3,7 +3,6 @@ export interface OfficeDetails {
   address: readonly string[];
   email: string;
   recruitmentEmail: string;
-  newBusinessContact: string;
   newBusinessPhone: string;
   newBusinessEmail: string;
   generalPhone: string;
@@ -22,7 +21,6 @@ export const siteDetails = {
       address: ["Floor 21, Sheikh Rashid Tower", "World Trade Centre", "Dubai, UAE"],
       email: "bd@oglasglobal.com",
       recruitmentEmail: "career.theoglas@gmail.com",
-      newBusinessContact: "Arshad",
       newBusinessPhone: "+971 56 787 0153",
       newBusinessEmail: "bd@oglasglobal.com",
       generalPhone: "+971 56 787 0153",

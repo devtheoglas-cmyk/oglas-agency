@@ -40,7 +40,6 @@ function OfficeBlock({ office }: { office: OfficeDetails }) {
               {office.recruitmentEmail}
             </a>
             <p className="mt-6 mb-2 font-body text-sm font-semibold underline underline-offset-4">New business</p>
-            <p className="font-body text-sm text-white/70">{office.newBusinessContact}</p>
             <a
               className="block font-body text-sm text-white/70 transition-colors hover:text-lime"
               href={`tel:${office.newBusinessPhone.replace(/\s/g, "")}`}
