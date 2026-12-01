@@ -24,7 +24,7 @@ export const siteDetails = {
       recruitmentEmail: "career.theoglas@gmail.com",
       newBusinessContact: "Arshad",
       newBusinessPhone: "+971 56 787 0153",
-      newBusinessEmail: "arshad@oglasglobal.com",
+      newBusinessEmail: "bd@oglasglobal.com",
       generalPhone: "+971 56 787 0153",
       coordinates: "25.22762° N, 55.28879° E",
     },

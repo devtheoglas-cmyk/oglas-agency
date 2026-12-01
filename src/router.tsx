@@ -1,6 +1,7 @@
 import { lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import { Layout } from "./components/layout/Layout";
+import { RouteError } from "./pages/RouteError";
 
 const Home = lazy(() => import("./pages/Home"));
 const People = lazy(() => import("./pages/People"));
@@ -16,6 +17,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 export const router = createBrowserRouter([
   {
     element: <Layout />,
+    errorElement: <RouteError />,
     children: [
       { index: true, element: <Home /> },
       { path: "about", element: <People /> },
