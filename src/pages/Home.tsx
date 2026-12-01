@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type CSSProperties } from "react";
+import { useId, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -78,18 +78,9 @@ function Hero() {
       <div className="flex flex-1 flex-col justify-center px-4 pt-24 pb-12 sm:px-8 lg:pt-32 lg:pb-16">
         <div className={`${SHELL} home-hero-copy text-center`}>
           <h1
-            className="mx-auto max-w-[1559px] break-words font-condensed text-[clamp(2.25rem,4.6vw,78px)] leading-[0.9] font-semibold tracking-[-0.03em] text-center text-white uppercase [text-wrap:balance] [leading-trim:none] lg:leading-[0.86]"
+            className="home-hero-heading mx-auto max-w-[1559px] break-words font-condensed text-[clamp(2.25rem,4.6vw,78px)] leading-[0.9] font-semibold tracking-[-0.03em] text-center text-white uppercase [text-wrap:balance] [leading-trim:none] lg:leading-[0.86]"
           >
-            <span className="sr-only">{heroManifesto}</span>
-            {heroManifesto.split(" ").map((word, index) => (
-              <span aria-hidden="true" key={`${word}-${index}`}>
-                <span className="home-hero-word-mask">
-                  <span className="home-hero-word" style={{ "--word-delay": `${index * 30}ms` } as CSSProperties}>
-                    {word}
-                  </span>
-                </span>{" "}
-              </span>
-            ))}
+            {heroManifesto}
           </h1>
           <div className="home-hero-badge mt-10 flex flex-wrap justify-center gap-3 lg:mt-20">
             <span className="rounded-full border border-white/35 px-6 py-2.5 font-body text-sm tracking-[0.12em] text-white uppercase">
