@@ -195,6 +195,16 @@ export const services: Service[] = [
     title: "Digital Marketing",
     short: "Marketing",
     highlights: ["Social media & video", "Meta & Google Ads", "SEO"],
+    heroTitle: "Marketing agency in Dubai",
+    heroDescription:
+      "As a marketing agency in Dubai, Oglas Global helps businesses strengthen their online presence through strategic campaigns, creative content and performance-focused advertising.",
+    understandingDescription:
+      "As a marketing agency in the UAE, we bring content creation, advertising and search optimization together, reviewing campaign performance and identifying opportunities to improve.",
+    whyIntro:
+      "As an advertising agency in Dubai, Oglas combines digital marketing expertise with a clear review and delivery process.",
+    seoTitle: "Marketing Agency in Dubai | Oglas Global",
+    metaDescription:
+      "Oglas Global is a marketing agency in Dubai helping businesses across the UAE with social media marketing, paid campaigns, SEO and creative content.",
     description: [
       "Our digital marketing services help businesses strengthen their online presence through strategic campaigns, creative content and performance-focused advertising.",
       "From social media marketing and video production to Meta Ads, Google Ads and SEO, we plan and manage digital campaigns designed to reach relevant audiences, build engagement and support business growth.",
@@ -252,6 +262,18 @@ export const services: Service[] = [
     title: "UX/UI Design",
     short: "UX/UI",
     highlights: ["User research", "Flows & wireframes", "UI & usability testing"],
+    heroTitle: "UI UX Design Company in Dubai",
+    heroDescription:
+      "Our UI UX design services in Dubai focus on creating intuitive digital products that are easy to navigate and enjoyable to use. Through user research, journey mapping, wireframing and interface design, we develop experiences that help people complete tasks with clarity and confidence.",
+    understandingDescription:
+      "Our approach as a UI UX design agency in Dubai begins with user research, journey mapping, wireframing and interface design. We use these steps to create intuitive digital products that help people complete tasks with clarity and confidence.",
+    needDescription:
+      "As a UX design agency in Dubai, we study how users interact with digital products, identify points of friction and refine the experience through interactive prototypes and usability testing before development.",
+    whyIntro:
+      "Businesses comparing UX design companies in Dubai can consider Oglas for its UX/UI design expertise and clear review and delivery process.",
+    seoTitle: "UI UX Design Company in Dubai | Oglas Global",
+    metaDescription:
+      "Oglas Global is a UI UX design company in Dubai creating intuitive digital experiences through user research, wireframing, interface design and usability testing.",
     description: [
       "Our UX/UI design services focus on creating intuitive digital products that are easy to navigate and enjoyable to use. Through user research, journey mapping, wireframing and interface design, we develop experiences that help people complete tasks with clarity and confidence.",
       "We study how users interact with digital products, identify points of friction and refine the experience through interactive prototypes and usability testing before development.",
@@ -305,6 +327,20 @@ export const services: Service[] = [
     title: "Web Development",
     short: "Development",
     highlights: ["Front-end build", "CMS integration", "Performance & SEO"],
+    heroTitle: "Website Development Company in Dubai",
+    heroDescription:
+      "As a website development company in Dubai, Oglas builds fast, reliable and responsive websites that bring approved designs to life. From front-end development and CMS integration to third-party connections, testing and launch configuration, we develop websites designed to work smoothly across devices.",
+    understandingDescription:
+      "We deliver web development in Dubai and across the UAE, turning approved designs into responsive, easy-to-manage websites. Our team connects front-end development, CMS integration and third-party tools, then tests each website across devices before launch.",
+    needDescription:
+      "Working with a web development agency in Dubai allows businesses to keep design and development aligned. Our team follows the approved visual direction closely and tests every website across devices and browsers, with performance, technical SEO and post-launch support considered throughout the process.",
+    approachDescription:
+      "Choosing a website development agency in Dubai involves more than comparing designs. Our team keeps development aligned with the approved visual direction and considers website performance, technical SEO and post-launch support throughout the process.",
+    whyIntro:
+      "Businesses comparing the best web development company in Dubai should look for a team that combines technical expertise, clear delivery stages and post-launch support. Oglas brings these elements together through a structured review and delivery process.",
+    seoTitle: "Website Development Company in Dubai | Oglas Global",
+    metaDescription:
+      "Oglas is a website development company in Dubai building fast, responsive websites with CMS integration, custom functionality and reliable launch support.",
     description: [
       "Our web development services focus on building fast, reliable and responsive websites that bring approved designs to life. From front-end development and CMS integration to third-party connections, testing and launch configuration, we develop websites designed to work smoothly across devices.",
       "Design and development happen within the same studio, allowing the development process to follow the approved visual direction closely. Every website is tested across devices and browsers, with performance, technical SEO and post-launch support considered throughout the process.",
