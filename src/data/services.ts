@@ -45,7 +45,7 @@ export interface Service {
 }
 
 export const servicesIntro =
-  "BRANDING SERVICES, WEB DESIGN & DIGITAL MARKETING IN DUBAI";
+  "Branding services, web design & digital marketing in Dubai";
 
 export const servicesSummary = [
   "Oglas Global brings together branding services, web design, digital marketing, UX/UI design and web development to help businesses build stronger brands and meaningful digital experiences.",

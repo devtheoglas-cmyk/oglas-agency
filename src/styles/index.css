@@ -218,6 +218,14 @@ button:focus-visible {
   }
 }
 
+/* Display copy follows the capitalization authored in the content. Compact
+   interface labels, navigation, and buttons retain their intentional uppercase
+   treatment through the body-type utilities. */
+.font-display,
+.font-condensed {
+  text-transform: none;
+}
+
 /* Scroll-driven reveal for WorkCards.
    Each card lifts into place as it scrolls into view: it starts a
    little lower and slightly smaller, then rises to rest and fades in.

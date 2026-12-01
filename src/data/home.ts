@@ -1,7 +1,7 @@
 import type { Testimonial } from "../components/ui/Carousel";
 
 export const heroManifesto =
-  "WE ARE A BRANDING AGENCY IN DUBAI. WE BUILD DISTINCTIVE BRANDS THROUGH STRATEGY, DESIGN AND DIGITAL EXPERIENCES.";
+  "We are a branding agency in Dubai. We build distinctive brands through strategy, design and digital experiences.";
 
 // Mosaic of work shots for the hero collage grid.
 export const heroCollage: string[] = [

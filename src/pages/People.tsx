@@ -11,7 +11,7 @@ import { useReveal } from "../lib/useReveal";
 const SHELL = "mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-[4.15vw]";
 
 const founderStatement =
-  "FOUNDED IN 2019 BY ABI ROSHAN AND FAHEEM RAZI, OGLAS GLOBAL IS A BORDERLESS CREATIVE AGENCY SHAPING CULTURE THROUGH ICONIC, VALUE-DRIVEN BRAND PLATFORMS.";
+  "Founded in 2019 by Abi Roshan and Faheem Razi, Oglas Global is a borderless creative agency shaping culture through iconic, value-driven brand platforms.";
 
 const beliefs = [
   { title: "Strategy", text: processStages[0]!.detail },
