@@ -79,10 +79,9 @@ function Hero() {
         <div className={`${SHELL} home-hero-copy text-center`}>
           <h1
             className="mx-auto max-w-[1559px] break-words font-condensed text-[clamp(2.25rem,4.6vw,78px)] leading-[0.9] font-semibold tracking-[-0.03em] text-center text-white uppercase [text-wrap:balance] [leading-trim:none] lg:leading-[0.86]"
-            aria-label={heroManifesto}
           >
             {heroManifesto.split(" ").map((word, index) => (
-              <span aria-hidden="true" key={`${word}-${index}`}>
+              <span key={`${word}-${index}`}>
                 <span className="home-hero-word-mask">
                   <span className="home-hero-word" style={{ "--word-delay": `${index * 30}ms` } as CSSProperties}>
                     {word}
