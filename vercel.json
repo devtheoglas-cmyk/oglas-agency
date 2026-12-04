@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "headers": [
     {
-      "source": "/((?!assets/|api/).*)",
+      "source": "/((?!assets/|api/|.*\\.html$).*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -54,7 +54,7 @@
       "destination": "/services/:serviceId/index.html"
     },
     {
-      "source": "/((?!assets/|api/).*)",
+      "source": "/((?!assets/|api/|.*\\.html$).*)",
       "destination": "/index.html"
     }
   ]
