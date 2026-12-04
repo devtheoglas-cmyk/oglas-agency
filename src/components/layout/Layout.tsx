@@ -82,12 +82,14 @@ export function Layout() {
     const canonicalUrl = `https://www.oglasglobal.com${
       location.pathname === "/" ? "" : location.pathname.replace(/\/$/, "")
     }`;
-    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const canonicalLinks = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]'));
+    let canonical = canonicalLinks[0];
     if (!canonical) {
       canonical = document.createElement("link");
       canonical.rel = "canonical";
       document.head.appendChild(canonical);
     }
+    canonicalLinks.slice(1).forEach((duplicate) => duplicate.remove());
     canonical.href = canonicalUrl;
     document.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.setAttribute("content", canonicalUrl);
 
