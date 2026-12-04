@@ -22,6 +22,38 @@
   ],
   "rewrites": [
     {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/works",
+      "destination": "/works/index.html"
+    },
+    {
+      "source": "/works/:slug",
+      "destination": "/works/:slug/index.html"
+    },
+    {
+      "source": "/contacts",
+      "destination": "/contacts/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/insights",
+      "destination": "/insights/index.html"
+    },
+    {
+      "source": "/blog/brand-consistency-matters-for-growing-businesses-in-dubai",
+      "destination": "/blog/brand-consistency-matters-for-growing-businesses-in-dubai/index.html"
+    },
+    {
+      "source": "/services/:serviceId",
+      "destination": "/services/:serviceId/index.html"
+    },
+    {
       "source": "/((?!assets/|api/).*)",
       "destination": "/index.html"
     }
