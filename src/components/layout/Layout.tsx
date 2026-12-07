@@ -111,10 +111,15 @@ export function Layout() {
 
   useLayoutEffect(() => {
     const routeKey = location.key;
+    const hashTarget = location.hash ? document.getElementById(location.hash.slice(1)) : null;
     const destination = navigationType === "POP" ? (scrollPositions.current.get(routeKey) ?? 0) : 0;
     const frame = window.requestAnimationFrame(() => {
       const lenis = getSmoothScroll();
-      if (lenis) {
+      if (hashTarget && lenis) {
+        lenis.scrollTo(hashTarget, { immediate: true, offset: -96 });
+      } else if (hashTarget) {
+        hashTarget.scrollIntoView({ block: "start", behavior: "auto" });
+      } else if (lenis) {
         lenis.scrollTo(destination, { immediate: true });
       } else {
         window.scrollTo({ top: destination, behavior: "auto" });
@@ -130,7 +135,7 @@ export function Layout() {
       window.cancelAnimationFrame(frame);
       scrollPositions.current.set(routeKey, window.scrollY);
     };
-  }, [location.key, navigationType]);
+  }, [location.hash, location.key, navigationType]);
 
   useEffect(() => {
     let cancelled = false;
