@@ -98,7 +98,7 @@ export function SiteHeader() {
                       className={cn(
                         "relative block cursor-pointer py-3 text-[0.92rem] font-medium transition-colors hover:text-lime",
                         "after:absolute after:right-0 after:bottom-1 after:left-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform hover:after:scale-x-100",
-                        pathname.startsWith("/services/") && "text-lime after:scale-x-100",
+                        services.some((service) => pathname === `/${service.id}`) && "text-lime after:scale-x-100",
                       )}
                       onClick={openServicesMenu}
                       type="button"
@@ -143,7 +143,7 @@ export function SiteHeader() {
                             key={service.id}
                             role="menuitem"
                             onClick={() => setIsServicesOpen(false)}
-                            to={`/services/${service.id}`}
+                            to={`/${service.id}`}
                           >
                             <span className="flex items-start justify-between gap-3">
                               <span className="font-display text-lg leading-[0.95] font-bold tracking-[-0.025em] uppercase">{service.title}</span>

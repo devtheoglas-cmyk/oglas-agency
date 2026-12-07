@@ -79,31 +79,31 @@ const routes = [
       "Learn why brand consistency matters for Dubai businesses and how aligned visuals, messaging and customer experiences build recognition and trust.",
   },
   {
-    path: "/services/brand-design",
+    path: "/brand-design",
     title: "Brand Design Agency in Dubai | Oglas Global",
     description:
       "Oglas Global is a brand design agency in Dubai offering brand strategy, logo design, visual identity and brand guidelines to build distinctive brands.",
   },
   {
-    path: "/services/web-design",
+    path: "/web-design",
     title: "Web Design Company in Dubai | Oglas Global",
     description:
       "Oglas Global is a web design company in Dubai creating responsive, user-friendly websites with clear structure, engaging visuals and interactive prototypes.",
   },
   {
-    path: "/services/digital-marketing",
+    path: "/digital-marketing",
     title: "Marketing Agency in Dubai | Oglas Global",
     description:
       "Oglas Global is a marketing agency in Dubai helping businesses across the UAE with social media marketing, paid campaigns, SEO and creative content.",
   },
   {
-    path: "/services/ux-ui-design",
+    path: "/ux-ui-design",
     title: "UI UX Design Company in Dubai | Oglas Global",
     description:
       "Oglas Global is a UI UX design company in Dubai creating intuitive digital experiences through user research, wireframing, interface design and usability testing.",
   },
   {
-    path: "/services/web-development",
+    path: "/web-development",
     title: "Website Development Company in Dubai | Oglas Global",
     description:
       "Oglas is a website development company in Dubai building fast, responsive websites with CMS integration, custom functionality and reliable launch support.",

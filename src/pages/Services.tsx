@@ -307,6 +307,6 @@ function ServicePage({ service }: { service: Service }) {
 export default function Services() {
   const { serviceId } = useParams<{ serviceId: string }>();
   const service = services.find((item) => item.id === serviceId);
-  if (!service) return <Navigate replace to="/services/brand-design" />;
+  if (!service) return <Navigate replace to="/brand-design" />;
   return <ServicePage service={service} />;
 }

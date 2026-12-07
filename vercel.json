@@ -25,6 +25,11 @@
       "source": "/services",
       "destination": "/#services",
       "permanent": true
+    },
+    {
+      "source": "/services/:serviceId",
+      "destination": "/:serviceId",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -57,8 +62,24 @@
       "destination": "/blog/brand-consistency-matters-for-growing-businesses-in-dubai/index.html"
     },
     {
-      "source": "/services/:serviceId",
-      "destination": "/services/:serviceId/index.html"
+      "source": "/brand-design",
+      "destination": "/brand-design/index.html"
+    },
+    {
+      "source": "/web-design",
+      "destination": "/web-design/index.html"
+    },
+    {
+      "source": "/digital-marketing",
+      "destination": "/digital-marketing/index.html"
+    },
+    {
+      "source": "/ux-ui-design",
+      "destination": "/ux-ui-design/index.html"
+    },
+    {
+      "source": "/web-development",
+      "destination": "/web-development/index.html"
     },
     {
       "source": "/((?!assets/|api/|.*\\.html$).*)",

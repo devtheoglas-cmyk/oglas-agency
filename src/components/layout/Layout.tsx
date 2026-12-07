@@ -62,14 +62,14 @@ function scrollToHashTarget(target: HTMLElement): void {
 }
 
 function titleForPath(pathname: string): string {
-  const serviceId = pathname.match(/^\/services\/([^/]+)$/)?.[1];
+  const serviceId = pathname.match(/^\/([^/]+)$/)?.[1];
   const service = services.find((item) => item.id === serviceId);
   if (service) return service.seoTitle ?? `${service.title} Services in Dubai | Oglas Global`;
   return TITLES[pathname] ?? "Page not found — The Oglas Agency";
 }
 
 function descriptionForPath(pathname: string): string | undefined {
-  const serviceId = pathname.match(/^\/services\/([^/]+)$/)?.[1];
+  const serviceId = pathname.match(/^\/([^/]+)$/)?.[1];
   const service = services.find((item) => item.id === serviceId);
   return service?.metaDescription ?? service?.description[0] ?? DESCRIPTIONS[pathname];
 }

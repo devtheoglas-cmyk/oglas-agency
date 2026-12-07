@@ -169,7 +169,7 @@ export default function People() {
               <li className="border-b border-white/15" key={service.id}>
                 <Link
                   className="group grid gap-5 py-8 transition-colors hover:text-lime md:grid-cols-[3rem_minmax(12rem,0.55fr)_minmax(18rem,1fr)_auto] md:items-start lg:py-10"
-                  to={`/services/${service.id}`}
+                  to={`/${service.id}`}
                 >
                   <span className="font-body text-sm tabular-nums text-white/45">{String(index + 1).padStart(2, "0")}</span>
                   <h3 className="font-display text-[clamp(1.8rem,2.6vw,3.2rem)] leading-none font-semibold tracking-[-0.03em] uppercase">{service.title}</h3>

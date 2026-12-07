@@ -538,7 +538,7 @@ function WhatWeDo() {
                       </p>
                       <Link
                         className="mt-7 inline-flex items-center gap-2 font-body text-sm font-semibold tracking-[0.08em] text-lime uppercase underline decoration-1 underline-offset-4"
-                        to={`/services/${homeServiceIds[itemIndex]}`}
+                        to={`/${homeServiceIds[itemIndex]}`}
                       >
                         Explore {item.title} <span aria-hidden="true">↗</span>
                       </Link>

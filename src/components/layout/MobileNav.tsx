@@ -117,7 +117,7 @@ export function MobileNav({ isOpen, onClose, triggerRef }: MobileNavProps) {
                   <div className="border-b border-white/20 py-4">
                     <div className={cn(
                       "flex items-baseline justify-between font-display text-[clamp(2.6rem,13vw,5rem)] leading-none uppercase",
-                      pathname.startsWith("/services/") && "text-lime",
+                      services.some((service) => pathname === `/${service.id}`) && "text-lime",
                     )}>
                       Services
                       <span aria-hidden="true" className="font-body text-xs font-medium">0{index + 1}</span>
@@ -128,7 +128,7 @@ export function MobileNav({ isOpen, onClose, triggerRef }: MobileNavProps) {
                           <NavLink
                             className={({ isActive }) => cn("flex min-h-11 items-center py-2 text-white/65 transition-colors", isActive && "text-lime")}
                             onClick={onClose}
-                            to={`/services/${service.id}`}
+                            to={`/${service.id}`}
                           >
                             {service.title}
                           </NavLink>
