@@ -464,7 +464,7 @@ function WhatWeDo() {
   const baseId = useId();
 
   return (
-    <section className="bg-white py-20 text-black lg:py-64">
+    <section className="bg-white py-20 text-black lg:py-64" id="services">
       <div className={SHELL}>
         <div className="whatwedo-head mb-16 max-w-[1100px] lg:mb-20">
           <h2 className="font-display text-[clamp(1.8rem,3.2vw,2.7rem)] font-bold tracking-[-0.02em] uppercase" data-reveal>

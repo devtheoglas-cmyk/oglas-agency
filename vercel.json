@@ -23,7 +23,7 @@
   "redirects": [
     {
       "source": "/services",
-      "destination": "/",
+      "destination": "/#services",
       "permanent": true
     }
   ],

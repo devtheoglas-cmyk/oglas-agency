@@ -22,7 +22,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: "about", element: <People /> },
-      { path: "services", element: <Navigate replace to="/" /> },
+      { path: "services", element: <Navigate replace to="/#services" /> },
       { path: "services/:serviceId", element: <Services /> },
       { path: "works", element: <Works /> },
       { path: "works/:slug", element: <WorkDetail /> },
