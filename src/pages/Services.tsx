@@ -1,4 +1,4 @@
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { ArrowUpRight } from "../components/services/icons";
 import { ServicesFaq } from "../components/services/ServicesFaq";
 import { BgImage } from "../components/ui/BgImage";
@@ -306,7 +306,9 @@ function ServicePage({ service }: { service: Service }) {
 
 export default function Services() {
   const { serviceId } = useParams<{ serviceId: string }>();
-  const service = services.find((item) => item.id === serviceId);
+  const { pathname } = useLocation();
+  const routeServiceId = serviceId ?? pathname.replace(/^\//, "");
+  const service = services.find((item) => item.id === routeServiceId);
   if (!service) return <Navigate replace to="/brand-design" />;
   return <ServicePage service={service} />;
 }
