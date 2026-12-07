@@ -150,6 +150,17 @@ export function Layout() {
       window.requestAnimationFrame(() => {
         window.requestAnimationFrame(() => {
           if (!cancelled) ScrollTrigger.refresh();
+          if (!cancelled && location.hash) {
+            const hashTarget = document.getElementById(location.hash.slice(1));
+            if (hashTarget) {
+              const lenis = getSmoothScroll();
+              if (lenis) {
+                lenis.scrollTo(hashTarget, { immediate: true, offset: -96 });
+              } else {
+                hashTarget.scrollIntoView({ block: "start", behavior: "auto" });
+              }
+            }
+          }
         });
       });
     };
@@ -158,7 +169,7 @@ export function Layout() {
     return () => {
       cancelled = true;
     };
-  }, [location.pathname]);
+  }, [location.hash, location.pathname]);
 
   return (
     <div className="min-h-screen bg-dark">
