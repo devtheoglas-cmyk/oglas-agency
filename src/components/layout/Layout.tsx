@@ -51,6 +51,16 @@ const DESCRIPTIONS: Readonly<Record<string, string>> = {
     "Learn why brand consistency matters for Dubai businesses and how aligned visuals, messaging and customer experiences build recognition and trust.",
 };
 
+function scrollToHashTarget(target: HTMLElement): void {
+  const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 96);
+  const lenis = getSmoothScroll();
+  if (lenis) {
+    lenis.scrollTo(top, { immediate: true });
+  } else {
+    window.scrollTo({ top, behavior: "auto" });
+  }
+}
+
 function titleForPath(pathname: string): string {
   const serviceId = pathname.match(/^\/services\/([^/]+)$/)?.[1];
   const service = services.find((item) => item.id === serviceId);
@@ -81,13 +91,7 @@ export function Layout() {
       if (cancelled) return;
       const target = document.getElementById("services");
       if (!target) return;
-
-      const lenis = getSmoothScroll();
-      if (lenis) {
-        lenis.scrollTo(target, { immediate: true, offset: -96 });
-      } else {
-        target.scrollIntoView({ block: "start", behavior: "auto" });
-      }
+      scrollToHashTarget(target);
     };
 
     const frames = window.requestAnimationFrame(() => {
@@ -145,9 +149,9 @@ export function Layout() {
     const frame = window.requestAnimationFrame(() => {
       const lenis = getSmoothScroll();
       if (hashTarget && lenis) {
-        lenis.scrollTo(hashTarget, { immediate: true, offset: -96 });
+        scrollToHashTarget(hashTarget);
       } else if (hashTarget) {
-        hashTarget.scrollIntoView({ block: "start", behavior: "auto" });
+        scrollToHashTarget(hashTarget);
       } else if (lenis) {
         lenis.scrollTo(destination, { immediate: true });
       } else {
@@ -182,12 +186,7 @@ export function Layout() {
           if (!cancelled && location.hash) {
             const hashTarget = document.getElementById(location.hash.slice(1));
             if (hashTarget) {
-              const lenis = getSmoothScroll();
-              if (lenis) {
-                lenis.scrollTo(hashTarget, { immediate: true, offset: -96 });
-              } else {
-                hashTarget.scrollIntoView({ block: "start", behavior: "auto" });
-              }
+              scrollToHashTarget(hashTarget);
             }
           }
         });
