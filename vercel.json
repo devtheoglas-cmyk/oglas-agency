@@ -20,6 +20,13 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/services",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/about",

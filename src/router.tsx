@@ -1,5 +1,6 @@
 import { lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import { Layout } from "./components/layout/Layout";
 import { RouteError } from "./pages/RouteError";
 
@@ -21,6 +22,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: "about", element: <People /> },
+      { path: "services", element: <Navigate replace to="/" /> },
       { path: "services/:serviceId", element: <Services /> },
       { path: "works", element: <Works /> },
       { path: "works/:slug", element: <WorkDetail /> },
