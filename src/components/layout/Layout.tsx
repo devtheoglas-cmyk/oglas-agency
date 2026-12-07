@@ -74,6 +74,35 @@ export function Layout() {
   useEffect(() => initializeSmoothScroll(), [reducedMotion]);
 
   useEffect(() => {
+    if (location.pathname !== "/" || location.hash !== "#services") return;
+
+    let cancelled = false;
+    const scrollToServices = (): void => {
+      if (cancelled) return;
+      const target = document.getElementById("services");
+      if (!target) return;
+
+      const lenis = getSmoothScroll();
+      if (lenis) {
+        lenis.scrollTo(target, { immediate: true, offset: -96 });
+      } else {
+        target.scrollIntoView({ block: "start", behavior: "auto" });
+      }
+    };
+
+    const frames = window.requestAnimationFrame(() => {
+      scrollToServices();
+      window.setTimeout(scrollToServices, 250);
+      window.setTimeout(scrollToServices, 900);
+    });
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(frames);
+    };
+  }, [location.hash, location.pathname]);
+
+  useEffect(() => {
     const title = titleForPath(location.pathname);
     document.title = title;
     document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute("content", title);
