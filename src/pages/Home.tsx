@@ -2,7 +2,7 @@ import { useId, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { ProcessTrack } from "../components/services/ProcessTrack";
 import { ServicesFaq } from "../components/services/ServicesFaq";
 import { BgImage } from "../components/ui/BgImage";
@@ -25,7 +25,9 @@ import "../styles/home.css";
 
 const SHELL = "mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-[4.15vw]";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(useGSAP, ScrollTrigger);
+}
 
 function Hero() {
   const heroRef = useRef<HTMLElement>(null);

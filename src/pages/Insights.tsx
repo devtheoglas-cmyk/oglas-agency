@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { BgImage } from "../components/ui/BgImage";
 import { featuredInsight as article } from "../data/insights";
 import { useReveal } from "../lib/useReveal";

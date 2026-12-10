@@ -1,4 +1,4 @@
-import { Link, Navigate, useLocation, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useParams } from "react-router";
 import { ArrowUpRight } from "../components/services/icons";
 import { ServicesFaq } from "../components/services/ServicesFaq";
 import { BgImage } from "../components/ui/BgImage";

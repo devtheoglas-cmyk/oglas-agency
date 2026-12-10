@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { RouterProvider } from "react-router-dom";
-import { router } from "./router";
+import { createBrowserRouter, RouterProvider } from "react-router";
+import { routes } from "./router";
 import "./styles/index.css";
 
 const CHUNK_RELOAD_KEY = "oglas:chunk-reload";
@@ -35,6 +35,8 @@ const rootElement = document.getElementById("root");
 if (!rootElement) {
   throw new Error("Root element was not found.");
 }
+
+const router = createBrowserRouter(routes);
 
 createRoot(rootElement).render(
   <StrictMode>

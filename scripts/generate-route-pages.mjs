@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { createServer } from "vite";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
@@ -170,12 +171,22 @@ function withRouteMetadata(html, route) {
 }
 
 const shell = await readFile(path.join(dist, "index.html"), "utf8");
+const vite = await createServer({
+  appType: "custom",
+  server: { middlewareMode: true },
+  ssr: { noExternal: ["react-router", "react-router-dom"] },
+});
+const { render } = await vite.ssrLoadModule("/src/entry-server.tsx");
 
 for (const route of routes) {
-  const output = withRouteMetadata(shell, route);
+  const body = await render(route.path);
+  const prerenderedShell = shell.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  const output = withRouteMetadata(prerenderedShell, route);
   const outputPath = route.path === "/" ? path.join(dist, "index.html") : path.join(dist, route.path.slice(1), "index.html");
   await mkdir(path.dirname(outputPath), { recursive: true });
   await writeFile(outputPath, output);
 }
 
-console.log(`Generated ${routes.length} route-specific HTML shells.`);
+await vite.close();
+
+console.log(`Generated ${routes.length} prerendered route pages.`);

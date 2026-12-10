@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { siteDetails } from "../../data/site";
 import { BackToTop } from "./BackToTop";
 

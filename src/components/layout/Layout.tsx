@@ -1,6 +1,6 @@
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Suspense, useEffect, useLayoutEffect, useRef } from "react";
-import { Outlet, useLocation, useNavigationType } from "react-router-dom";
+import { Outlet, useLocation, useNavigationType } from "react-router";
 import { getSmoothScroll, initializeSmoothScroll } from "../../lib/smoothScroll";
 import { useReducedMotion } from "../../lib/useReducedMotion";
 import { services } from "../../data/services";

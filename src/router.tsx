@@ -1,6 +1,5 @@
 import { lazy } from "react";
-import { createBrowserRouter } from "react-router-dom";
-import { Navigate } from "react-router-dom";
+import { Navigate } from "react-router";
 import { Layout } from "./components/layout/Layout";
 import { RouteError } from "./pages/RouteError";
 
@@ -15,7 +14,7 @@ const Insights = lazy(() => import("./pages/Insights"));
 const BlogBrandConsistency = lazy(() => import("./pages/BlogBrandConsistency"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
-export const router = createBrowserRouter([
+export const routes = [
   {
     element: <Layout />,
     errorElement: <RouteError />,
@@ -37,4 +36,5 @@ export const router = createBrowserRouter([
       { path: "*", element: <NotFound /> },
     ],
   },
-]);
+];
+

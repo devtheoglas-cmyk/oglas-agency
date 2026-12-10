@@ -1,4 +1,4 @@
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router";
 import { BgImage } from "../components/ui/BgImage";
 import { WorkCard } from "../components/ui/WorkCard";
 import type { Work } from "../data/works";

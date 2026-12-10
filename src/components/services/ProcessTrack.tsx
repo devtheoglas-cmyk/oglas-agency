@@ -5,7 +5,9 @@ import { useRef } from "react";
 import { processIntro, processStages } from "../../data/services";
 import { cn } from "../../lib/cn";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(useGSAP, ScrollTrigger);
+}
 
 const SHELL = "mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-[4.15vw]";
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type RefObject } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation } from "react-router";
 import { primaryNavigation } from "../../data/nav";
 import { services } from "../../data/services";
 import { cn } from "../../lib/cn";
