@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -101,7 +101,9 @@ function Hero() {
         <BgImage
           alt="A collage of Oglas brand and packaging work"
           className="home-hero-scroll-art w-full overflow-hidden"
+          fetchPriority="high"
           fit="contain"
+          loading="eager"
           src="/assets/home/hero-collage.webp"
         />
       </div>
@@ -136,10 +138,12 @@ function AboutOglas() {
             className="font-display text-[clamp(2.4rem,5.3vw,6rem)] leading-[0.92] font-extrabold tracking-[-0.04em] uppercase"
             data-reveal
           >
-            Founded in 2019 by Abi Roshan and Faheem Razi, Oglas Global is a borderless creative agency shaping culture through iconic, value-driven brand platforms.
+            About Oglas Global
           </h2>
           <div data-reveal>
-            <p className="font-body text-lg leading-[1.7] text-black/70">{whatWeDoIntro}</p>
+            <p className="font-body text-lg leading-[1.7] text-black/70">
+              Founded in 2019 by Abi Roshan and Faheem Razi, Oglas Global is a borderless creative agency shaping culture through iconic, value-driven brand platforms.
+            </p>
             <Link
               className="mt-8 inline-flex items-center gap-2 rounded-full border border-black/25 px-6 py-3 font-body text-sm font-semibold tracking-[0.08em] uppercase transition-colors hover:bg-black hover:text-white"
               to="/about"
@@ -245,14 +249,10 @@ function Expertise() {
         >
           The combination of strategy, creativity and technology.
         </h2>
-        <div className="mt-14 grid gap-8 lg:mt-20 lg:grid-cols-3" data-reveal>
-          {whyOglasItems.map((item, index) => (
-            <article className="border-t border-black/20 pt-7" key={item.title}>
-              <span className="font-body text-sm tabular-nums text-black/45">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="mt-4 font-display text-[clamp(2rem,3vw,3.5rem)] leading-none font-semibold tracking-[-0.03em] uppercase">{item.title}</h3>
-              <p className="mt-5 max-w-[42ch] font-body text-base leading-[1.65] text-black/65">{item.text}</p>
-            </article>
-          ))}
+        <div className="mt-14 max-w-[820px] border-t border-black/20 pt-8 lg:mt-20" data-reveal>
+          <p className="font-body text-[clamp(1.2rem,1.8vw,1.8rem)] leading-[1.6] text-black/70">
+            Oglas combines strategy, creativity and technology to connect clear positioning with distinctive brand systems and useful digital experiences.
+          </p>
         </div>
       </div>
     </section>
@@ -391,17 +391,22 @@ function ShowcaseBand({ text, cta, dark }: { text: string; cta: string; dark: bo
 function WorkShowcase({ overline, lineOne, lineTwo, ghost, works, band, bandCta, dark = true }: ShowcaseProps) {
   // Unique keywords drawn from the projects themselves, for the ribbon.
   const keywords = Array.from(new Set(works.flatMap((w) => w.tags)));
+  const [isLoopReady, setIsLoopReady] = useState(false);
+
+  useEffect(() => {
+    setIsLoopReady(true);
+  }, []);
 
   return (
     <section className={cn("py-14 lg:py-28", dark ? "bg-dark text-white" : "bg-white text-black")}>
       <div className={SHELL}>
         <div className="mb-12 lg:mb-24">
-          <h2
+          <p
             className="showcase-word-left text-center font-display text-[clamp(2.5rem,13vw,250px)] leading-[0.74] font-semibold tracking-[-0.02em] uppercase break-words [text-wrap:balance]"
             data-reveal
           >
             {lineOne}
-          </h2>
+          </p>
           <div className="relative flex items-center justify-center py-2 lg:py-14">
             {/* Ghost word layered between the two display lines */}
             <span
@@ -417,12 +422,12 @@ function WorkShowcase({ overline, lineOne, lineTwo, ghost, works, band, bandCta,
               {overline}
             </span>
           </div>
-          <h2
+          <p
             className="showcase-word-right text-center font-display text-[clamp(2.5rem,13vw,250px)] leading-[0.74] font-semibold tracking-[-0.02em] uppercase break-words [text-wrap:balance]"
             data-reveal
           >
             {lineTwo}
-          </h2>
+          </p>
         </div>
 
         {/* Keyword ribbon — fills the gap between the display words and the
@@ -433,19 +438,34 @@ function WorkShowcase({ overline, lineOne, lineTwo, ghost, works, band, bandCta,
             dark ? "border-white/12" : "border-black/12",
           )}
         >
-          <ul className="marquee__track flex w-max items-center" aria-hidden="true" style={{ animationDuration: "38s" }}>
-            {[...keywords, ...keywords, ...keywords, ...keywords].map((k, i) => (
-              <li
-                className="flex items-center gap-8 px-8 font-display text-[clamp(1rem,2vw,1.9rem)] font-semibold tracking-[-0.01em] uppercase opacity-70 lg:gap-12 lg:px-12"
-                key={`${k}-${i}`}
-              >
-                {k}
-                <span aria-hidden="true" className="text-lime">
-                  ✦
-                </span>
-              </li>
-            ))}
-          </ul>
+          <div className="marquee__track flex w-max items-center" style={{ animationDuration: "38s" }}>
+            <ul className="flex shrink-0 items-center">
+              {keywords.map((k, i) => (
+                <li
+                  className="flex items-center gap-8 px-8 font-display text-[clamp(1rem,2vw,1.9rem)] font-semibold tracking-[-0.01em] uppercase opacity-70 lg:gap-12 lg:px-12"
+                  key={`${k}-${i}`}
+                >
+                  {k}
+                  <span aria-hidden="true" className="text-lime">
+                    ✦
+                  </span>
+                </li>
+              ))}
+            </ul>
+            {isLoopReady && (
+              <ul aria-hidden="true" className="flex shrink-0 items-center">
+                {keywords.map((k, i) => (
+                  <li
+                    className="flex items-center gap-8 px-8 font-display text-[clamp(1rem,2vw,1.9rem)] font-semibold tracking-[-0.01em] uppercase opacity-70 lg:gap-12 lg:px-12"
+                    key={`clone-${k}-${i}`}
+                  >
+                    {k}
+                    <span aria-hidden="true" className="text-lime">✦</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
 
         <div className="grid gap-x-8 gap-y-16 md:grid-cols-2 lg:gap-y-24" data-reveal>
@@ -506,26 +526,28 @@ function WhatWeDo() {
                   )}
                   data-state={isOpen ? "open" : "closed"}
                 >
-                  <button
-                    aria-controls={panelId}
-                    aria-expanded={isOpen}
-                    className="flex w-full items-start justify-between gap-6 text-left transition-colors duration-300 hover:text-lime"
-                    onClick={() => setOpen(isOpen ? "" : item.title)}
-                    type="button"
-                  >
-                    <span className="font-body text-xl font-semibold transition-transform duration-500 ease-out group-hover:translate-x-1 sm:text-2xl lg:text-3xl">
-                      {item.title}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "shrink-0 text-2xl leading-none transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
-                        isOpen ? "rotate-180 text-lime" : "rotate-90",
-                      )}
+                  <h3 className="m-0">
+                    <button
+                      aria-controls={panelId}
+                      aria-expanded={isOpen}
+                      className="flex w-full items-start justify-between gap-6 text-left transition-colors duration-300 hover:text-lime"
+                      onClick={() => setOpen(isOpen ? "" : item.title)}
+                      type="button"
                     >
-                      ↑
-                    </span>
-                  </button>
+                      <span className="font-body text-xl font-semibold transition-transform duration-500 ease-out group-hover:translate-x-1 sm:text-2xl lg:text-3xl">
+                        {item.title}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "shrink-0 text-2xl leading-none transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+                          isOpen ? "rotate-180 text-lime" : "rotate-90",
+                        )}
+                      >
+                        ↑
+                      </span>
+                    </button>
+                  </h3>
 
                   <div
                     className={cn(
@@ -594,16 +616,21 @@ function WhatWeDo() {
 }
 
 function LogoMarqueeRow({ reverse, duration }: { reverse?: boolean; duration: string }) {
-  const track = [...clients, ...clients];
+  const [isLoopReady, setIsLoopReady] = useState(false);
+
+  useEffect(() => {
+    setIsLoopReady(true);
+  }, []);
+
   return (
     <div className="marquee group relative overflow-hidden">
       <div
         className="marquee__track flex w-max items-center"
         style={{ animationDirection: reverse ? "reverse" : "normal", animationDuration: duration }}
       >
-        <ul aria-hidden="true" className="flex shrink-0 items-center">
-          {track.map((client, index) => (
-            <li className="px-8 lg:px-14" key={`${client.name}-${index}`}>
+        <ul className="flex shrink-0 items-center">
+          {clients.map((client) => (
+            <li className="px-8 lg:px-14" key={client.name}>
               <BgImage
                 alt=""
                 className="block h-12 w-auto opacity-90 lg:h-16"
@@ -613,11 +640,15 @@ function LogoMarqueeRow({ reverse, duration }: { reverse?: boolean; duration: st
             </li>
           ))}
         </ul>
-        <ul className="sr-only">
-          {clients.map((client) => (
-            <li key={client.name}>{client.name}</li>
-          ))}
-        </ul>
+        {isLoopReady && (
+          <ul aria-hidden="true" className="flex shrink-0 items-center">
+            {clients.map((client) => (
+              <li className="px-8 lg:px-14" key={`clone-${client.name}`}>
+                <BgImage alt="" className="block h-12 w-auto opacity-90 lg:h-16" fit="contain" src={client.logo} />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );
@@ -645,7 +676,11 @@ function SharedSuccess() {
 }
 
 function Testimonials() {
-  const railItems = Array.from({ length: 3 }, () => testimonials).flat();
+  const [isLoopReady, setIsLoopReady] = useState(false);
+
+  useEffect(() => {
+    setIsLoopReady(true);
+  }, []);
 
   const card = (testimonial: Testimonial, key: string) => (
     <li
@@ -690,21 +725,15 @@ function Testimonials() {
 
       <div className="testimonial-rail" data-reveal>
         <div className="testimonial-rail__track flex w-max items-stretch">
-          <ul aria-hidden="true" className="testimonial-rail__group flex shrink-0 gap-5 pr-5">
-            {railItems.map((testimonial, index) => card(testimonial, `first-${testimonial.name}-${index}`))}
+          <ul className="testimonial-rail__group flex shrink-0 gap-5 pr-5">
+            {testimonials.map((testimonial, index) => card(testimonial, `first-${testimonial.name}-${index}`))}
           </ul>
-          <ul aria-hidden="true" className="testimonial-rail__group flex shrink-0 gap-5 pr-5">
-            {railItems.map((testimonial, index) => card(testimonial, `second-${testimonial.name}-${index}`))}
-          </ul>
+          {isLoopReady && (
+            <ul aria-hidden="true" className="testimonial-rail__group flex shrink-0 gap-5 pr-5">
+              {testimonials.map((testimonial, index) => card(testimonial, `second-${testimonial.name}-${index}`))}
+            </ul>
+          )}
         </div>
-        <ul className="sr-only">
-          {testimonials.map((testimonial) => (
-            <li key={testimonial.name}>
-              <blockquote>{testimonial.quote}</blockquote>
-              <p>{testimonial.name}, {testimonial.role}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

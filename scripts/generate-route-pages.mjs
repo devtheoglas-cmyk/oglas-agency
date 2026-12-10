@@ -170,6 +170,16 @@ function withRouteMetadata(html, route) {
   return result.replace("</head>", "  <!-- Route-specific metadata generated at build time. -->\n  </head>");
 }
 
+function sitemapForRoutes(date) {
+  const entries = routes
+    .map(
+      (route) => `  <url>\n    <loc>${siteUrl}${route.path}</loc>\n    <lastmod>${date}</lastmod>\n  </url>`,
+    )
+    .join("\n");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+}
+
 const shell = await readFile(path.join(dist, "index.html"), "utf8");
 const vite = await createServer({
   appType: "custom",
@@ -187,6 +197,23 @@ for (const route of routes) {
   await writeFile(outputPath, output);
 }
 
+const notFoundBody = await render("/this-page-does-not-exist");
+let notFoundOutput = withRouteMetadata(
+  shell.replace('<div id="root"></div>', `<div id="root">${notFoundBody}</div>`),
+  {
+    path: "/",
+    title: "Page not found | Oglas Global",
+    description: "The page you requested could not be found on the Oglas Global website.",
+  },
+);
+notFoundOutput = notFoundOutput
+  .replace(/\s*<link rel="canonical" href="[^"]*" \/>/, "")
+  .replace("</head>", '    <meta name="robots" content="noindex, follow" />\n  </head>');
+await writeFile(path.join(dist, "404.html"), notFoundOutput);
+
+const buildDate = new Date().toISOString().slice(0, 10);
+await writeFile(path.join(dist, "sitemap.xml"), sitemapForRoutes(buildDate));
+
 await vite.close();
 
-console.log(`Generated ${routes.length} prerendered route pages.`);
+console.log(`Generated ${routes.length} prerendered route pages, a 404 page and a dated sitemap.`);

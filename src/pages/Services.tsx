@@ -133,6 +133,8 @@ function ServicePage({ service }: { service: Service }) {
                 alt={service.reel[0]?.alt ?? `${service.title} project work`}
                 aspectRatio="16 / 10"
                 className="overflow-hidden bg-ink"
+                fetchPriority="high"
+                loading="eager"
                 src={service.reel[0]!.src}
               />
               <p className="mt-3 font-body text-sm text-white/65">{service.reel[0]!.project} · {service.reel[0]!.caption}</p>

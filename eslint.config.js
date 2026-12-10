@@ -13,4 +13,11 @@ export default tseslint.config(
       globals: globals.browser,
     },
   },
+  {
+    files: ["api/**/*.js", "scripts/**/*.mjs"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      globals: { ...globals.node, fetch: "readonly" },
+    },
+  },
 );

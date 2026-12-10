@@ -5,12 +5,14 @@ import { BackToTop } from "./BackToTop";
 const footerLinkClass = "flex min-h-11 w-fit items-center text-sm font-medium text-white transition-colors hover:text-lime";
 
 export function SiteFooter() {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="overflow-hidden bg-black text-white" data-site-footer>
       <div className="mx-auto max-w-[1920px] px-5 pt-16 pb-7 sm:px-8 lg:px-[4.15vw] lg:pt-24 lg:pb-10">
         <div className="grid gap-14 border-b border-white/25 pb-20 sm:grid-cols-2 lg:grid-cols-[1.05fr_1.1fr_0.75fr_auto] lg:gap-8 lg:pb-28">
           <div>
-            <p className="max-w-48 text-sm font-medium leading-relaxed text-white/75">2025 The Oglas Agency</p>
+            <p className="max-w-48 text-sm font-medium leading-relaxed text-white/75">The Oglas Agency</p>
           </div>
 
           <div>
@@ -60,7 +62,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-9 flex flex-col gap-3 border-t border-white/25 pt-6 text-xs font-medium uppercase sm:flex-row sm:items-center sm:justify-between lg:mt-12">
-          <p>© 2025 the oglas agency</p>
+          <p>© {currentYear} The Oglas Agency</p>
           <p>Based in Dubai, UAE</p>
         </div>
       </div>

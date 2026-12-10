@@ -100,6 +100,8 @@ export default function BlogBrandConsistency() {
             alt="Brand Consistency Drives Growth campaign image featuring The Oglas branded materials, website screens and Dubai skyline"
             aspectRatio="16 / 9"
             className="w-full overflow-hidden"
+            fetchPriority="high"
+            loading="eager"
             src="/assets/blog/brand-consistency-drives-growth.jpeg"
           />
         </div>

@@ -80,10 +80,6 @@
     {
       "source": "/web-development",
       "destination": "/web-development/index.html"
-    },
-    {
-      "source": "/((?!assets/|api/|.*\\.html$).*)",
-      "destination": "/index.html"
     }
   ]
 }

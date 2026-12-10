@@ -7,6 +7,7 @@ import { services } from "../../data/services";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { SkipLink } from "./SkipLink";
+import { StructuredData } from "../seo/StructuredData";
 
 const TITLES: Readonly<Record<string, string>> = {
   "/": "Branding Agency in Dubai | Oglas Global",
@@ -201,6 +202,7 @@ export function Layout() {
 
   return (
     <div className="min-h-screen bg-dark">
+      <StructuredData />
       <SkipLink />
       <SiteHeader />
       <main className="outline-none" id="main" tabIndex={-1}>
