@@ -24,12 +24,12 @@
     {
       "source": "/services",
       "destination": "/#services",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/services/:serviceId",
       "destination": "/:serviceId",
-      "permanent": true
+      "statusCode": 301
     }
   ],
   "rewrites": [
