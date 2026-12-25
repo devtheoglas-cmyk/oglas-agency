@@ -23,6 +23,8 @@ const TITLES: Readonly<Record<string, string>> = {
   "/insights": "Branding & Creative Insights in Dubai | Oglas Global",
   "/blog/brand-consistency-matters-for-growing-businesses-in-dubai":
     "Why Brand Consistency Matters in Dubai | Oglas Global",
+  "/blog/website-design-cost-dubai":
+    "Website Design Cost in Dubai: What Changes the Quote | Oglas Global",
 };
 
 const DESCRIPTIONS: Readonly<Record<string, string>> = {
@@ -50,6 +52,8 @@ const DESCRIPTIONS: Readonly<Record<string, string>> = {
     "Explore Oglas Global's insights on branding, brand consistency, creative design and digital experiences for businesses in Dubai and beyond.",
   "/blog/brand-consistency-matters-for-growing-businesses-in-dubai":
     "Learn why brand consistency matters for Dubai businesses and how aligned visuals, messaging and customer experiences build recognition and trust.",
+  "/blog/website-design-cost-dubai":
+    "Why do Dubai website quotes differ so much? See what drives the price, what should be included and what to ask before you sign.",
 };
 
 function scrollToHashTarget(target: HTMLElement): void {

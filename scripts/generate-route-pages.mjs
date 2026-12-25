@@ -80,6 +80,12 @@ const routes = [
       "Learn why brand consistency matters for Dubai businesses and how aligned visuals, messaging and customer experiences build recognition and trust.",
   },
   {
+    path: "/blog/website-design-cost-dubai",
+    title: "Website Design Cost in Dubai: What Changes the Quote | Oglas Global",
+    description:
+      "Why do Dubai website quotes differ so much? See what drives the price, what should be included and what to ask before you sign.",
+  },
+  {
     path: "/brand-design",
     title: "Brand Design Agency in Dubai | Oglas Global",
     description:

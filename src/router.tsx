@@ -12,6 +12,7 @@ const Contact = lazy(() => import("./pages/Contact"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const Insights = lazy(() => import("./pages/Insights"));
 const BlogBrandConsistency = lazy(() => import("./pages/BlogBrandConsistency"));
+const BlogWebsiteDesignCost = lazy(() => import("./pages/BlogWebsiteDesignCost"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 export const routes = [
@@ -33,6 +34,7 @@ export const routes = [
       { path: "privacy", element: <Privacy /> },
       { path: "insights", element: <Insights /> },
       { path: "blog/brand-consistency-matters-for-growing-businesses-in-dubai", element: <BlogBrandConsistency /> },
+      { path: "blog/website-design-cost-dubai", element: <BlogWebsiteDesignCost /> },
       { path: "*", element: <NotFound /> },
     ],
   },

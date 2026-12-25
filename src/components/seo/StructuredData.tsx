@@ -2,6 +2,7 @@ import { useLocation } from "react-router";
 
 const siteUrl = "https://www.oglasglobal.com";
 const blogPath = "/blog/brand-consistency-matters-for-growing-businesses-in-dubai";
+const websiteDesignCostPath = "/blog/website-design-cost-dubai";
 
 const organization = {
   "@type": "Organization",
@@ -39,6 +40,7 @@ function labelForPath(pathname: string): string {
   if (pathname === "/web-development") return "Web Development";
   if (pathname.startsWith("/works/")) return pathname.split("/").at(-1)?.replaceAll("-", " ") ?? "Case Study";
   if (pathname === blogPath) return "Why Brand Consistency Matters in Dubai";
+  if (pathname === websiteDesignCostPath) return "Website Design Cost in Dubai";
   return "Page";
 }
 
@@ -81,6 +83,7 @@ function isKnownPath(pathname: string): boolean {
     "/works/aspirant-wave",
     "/works/snaxx",
     blogPath,
+    websiteDesignCostPath,
   ].includes(pathname);
 }
 
@@ -103,6 +106,20 @@ export function StructuredData() {
       description:
         "Learn why brand consistency matters for Dubai businesses and how aligned visuals, messaging and customer experiences build recognition and trust.",
       image: `${siteUrl}/assets/blog/brand-consistency-drives-growth.jpeg`,
+      author: { "@type": "Organization", name: "Oglas Global", url: `${siteUrl}/` },
+      publisher: organization,
+      mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+    });
+  }
+
+  if (pathname === websiteDesignCostPath) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: "Website Design Cost in Dubai: Why Quotes Differ and What You Should Get",
+      description:
+        "Why do Dubai website quotes differ so much? See what drives the price, what should be included and what to ask before you sign.",
+      image: `${siteUrl}/assets/blog/website-design-cost-dubai.jpeg`,
       author: { "@type": "Organization", name: "Oglas Global", url: `${siteUrl}/` },
       publisher: organization,
       mainEntityOfPage: { "@type": "WebPage", "@id": canonical },

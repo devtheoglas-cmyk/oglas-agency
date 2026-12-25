@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { BgImage } from "../components/ui/BgImage";
-import { featuredInsight as article } from "../data/insights";
+import { insights } from "../data/insights";
 import { useReveal } from "../lib/useReveal";
 
 export default function Insights() {
@@ -18,28 +18,35 @@ export default function Insights() {
 
       <section className="px-5 py-16 sm:px-8 lg:px-[4.15vw] lg:py-28">
         <div className="mx-auto max-w-[1760px]">
-          <Link
-            className="group grid gap-8 border-t border-black/15 pt-6 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-black lg:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)] lg:gap-16 lg:pt-8"
-            data-reveal
-            to={article.href}
-          >
-            <BgImage
-              alt="Brand Consistency Drives Growth campaign image featuring The Oglas branded materials, website screens and Dubai skyline"
-              aspectRatio="16 / 9"
-              className="w-full overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.01]"
-              src={article.image}
-            />
-            <div className="flex max-w-[38rem] flex-col items-start lg:py-3">
-              <p className="font-body text-sm font-semibold tracking-[0.1em] text-black/60 uppercase">{article.category}</p>
-              <h2 className="mt-6 font-display text-[clamp(2.5rem,4.7vw,5.5rem)] leading-[0.86] font-extrabold tracking-[-0.05em] uppercase">
-                {article.title}
-              </h2>
-              <p className="mt-6 max-w-[63ch] font-body text-base leading-[1.7] text-black/70 lg:text-lg">{article.excerpt}</p>
-              <span className="mt-8 font-body text-sm font-semibold tracking-[0.1em] uppercase underline decoration-1 underline-offset-4">
-                Read article <span aria-hidden="true">→</span>
-              </span>
-            </div>
-          </Link>
+          <div className="grid gap-16">
+            {insights.map((article) => (
+              <Link
+                className="group grid gap-8 border-t border-black/15 pt-6 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-black lg:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)] lg:gap-16 lg:pt-8"
+                data-reveal
+                key={article.href}
+                to={article.href}
+              >
+                <BgImage
+                  alt={article.href === "/blog/website-design-cost-dubai"
+                    ? "Website design cost in Dubai showing basic, business and custom website pricing with a Dubai skyline and website development checklist."
+                    : "Brand Consistency Drives Growth campaign image featuring The Oglas branded materials, website screens and Dubai skyline"}
+                  aspectRatio="16 / 9"
+                  className="w-full overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.01]"
+                  src={article.image}
+                />
+                <div className="flex max-w-[38rem] flex-col items-start lg:py-3">
+                  <p className="font-body text-sm font-semibold tracking-[0.1em] text-black/60 uppercase">{article.category}</p>
+                  <h2 className="mt-6 font-display text-[clamp(2.5rem,4.7vw,5.5rem)] leading-[0.86] font-extrabold tracking-[-0.05em] uppercase">
+                    {article.title}
+                  </h2>
+                  <p className="mt-6 max-w-[63ch] font-body text-base leading-[1.7] text-black/70 lg:text-lg">{article.excerpt}</p>
+                  <span className="mt-8 font-body text-sm font-semibold tracking-[0.1em] uppercase underline decoration-1 underline-offset-4">
+                    Read article <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
     </div>
