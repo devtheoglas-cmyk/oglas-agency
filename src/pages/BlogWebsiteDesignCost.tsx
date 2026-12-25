@@ -33,14 +33,19 @@ export default function BlogWebsiteDesignCost() {
             </h1>
           </div>
           <figure data-reveal>
-            <BgImage
-              alt="Website design cost in Dubai showing basic, business and custom website pricing with a Dubai skyline and website development checklist."
-              aspectRatio="1600 / 1067"
-              className="w-full overflow-hidden"
-              fetchPriority="high"
-              loading="eager"
-              src="/assets/blog/website-design-cost-dubai.jpeg"
-            />
+            <div className="relative w-full overflow-hidden bg-dark" style={{ aspectRatio: "1600 / 1067" }}>
+              <BgImage
+                alt="Website design cost in Dubai showing basic, business and custom website pricing with a Dubai skyline and website development checklist."
+                className="size-full"
+                fetchPriority="high"
+                fill
+                fit="contain"
+                height={1067}
+                loading="eager"
+                src="/assets/blog/website-design-cost-dubai.jpeg"
+                width={1600}
+              />
+            </div>
             <figcaption className="mt-3 font-body text-sm text-white/65">
               Website design costs in Dubai vary based on design, development and project scope.
             </figcaption>
